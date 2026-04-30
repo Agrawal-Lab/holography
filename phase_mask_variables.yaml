@@ -1,0 +1,8 @@
+N: 256
+pixel_pitch: 8.0e-6
+wavelength: 532.0e-9
+focal_length: 0.2
+trap_nx: 10
+trap_ny: 10
+trap_pitch_x: 10.0e-6
+trap_pitch_y: 10.0e-6

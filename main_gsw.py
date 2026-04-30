@@ -34,8 +34,9 @@ def main():
     plt.close()
 
     ## some plotting 
-    test.animate_weights()
+    # test.animate_weights()
     test.plot_weight_evolution()
+    test.plot_uniformity_efficiency()
         
     return
 

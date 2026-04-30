@@ -4,6 +4,7 @@ matplotlib.use('agg')  # Use non-interactive backend for plotting
 import matplotlib.pyplot as plt
 import os 
 import pandas as pd
+import matplotlib.animation as animation
 
 
 # from tester import Xj, Yj
@@ -85,6 +86,7 @@ class Phase_mask:
             phi = np.angle(np.fft.ifft2(np.fft.ifftshift(A)))
 
             # Metrics
+
             I = np.abs(Vm) ** 2
             e = np.sum(I)
             u = 1 - (np.max(I) - np.min(I)) / (np.max(I) + np.min(I))
@@ -138,6 +140,30 @@ class Phase_mask:
         plt.close()
 
         return
+
+
+    def plot_uniformity_efficiency(self):
+        fig, ax1 = plt.subplots(figsize=(8, 5))
+
+        color = 'blue'
+        ax1.set_xlabel('Iteration')
+        ax1.set_ylabel('Uniformity', color=color)
+        ax1.plot(self.iterations, self.uniformities, 'o-',linewidth=0.5,alpha=0.5, markersize = 3,color=color, label='Uniformity')
+        ax1.tick_params(axis='y', labelcolor=color)
+        ax1.legend(loc='center right')
+
+        ax2 = ax1.twinx()  
+        color = 'red'
+        ax2.set_ylabel('Efficiency', color=color)  
+        ax2.plot(self.iterations, self.efficiencies, 'o-',linewidth=0.5, markersize = 3,alpha=0.5, color=color, label='Efficiency')
+        ax2.tick_params(axis='y', labelcolor=color)
+        ax2.legend(loc='lower right')
+
+        plt.title("Uniformity and Efficiency Evolution")
+        plt.savefig("plots/uniformity_efficiency.png", dpi=300)
+        plt.show()
+        return
+
 
     def plot_weight_evolution(self):    
         fig, ax = plt.subplots(figsize=(6, 4))
